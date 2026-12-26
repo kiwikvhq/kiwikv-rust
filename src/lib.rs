@@ -183,8 +183,10 @@ impl KiwiKV {
     /// Any other call, with your key. Send it to get the response as it came,
     /// errors included.
     pub fn request(&self, method: Method, path: &str) -> RequestBuilder {
+        // Without the "/", the path could change the host the key goes to.
+        let slash = if path.starts_with('/') { "" } else { "/" };
         self.http
-            .request(method, format!("{}{path}", self.base_url))
+            .request(method, format!("{}{slash}{path}", self.base_url))
             .bearer_auth(&self.api_key)
     }
 

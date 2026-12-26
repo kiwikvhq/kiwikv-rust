@@ -280,3 +280,14 @@ async fn connects_an_agent_once_approved() {
         ("", "Bearer kiwi_new")
     );
 }
+
+#[tokio::test]
+async fn other_calls_stay_on_the_same_host() {
+    let (b, calls) = fake(|_, _| (200, "", b"x"));
+    let kv = b.build().unwrap();
+    for path in ["/usage", "usage", "@other.test/x", ".other.test/x"] {
+        kv.request(kiwikv::reqwest::Method::GET, path).send().await.unwrap();
+    }
+    let paths: Vec<_> = calls.lock().unwrap().iter().map(|c| c.path.clone()).collect();
+    assert_eq!(paths, ["/usage", "/usage", "/@other.test/x", "/.other.test/x"]);
+}
