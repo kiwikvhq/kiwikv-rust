@@ -1,0 +1,25 @@
+[package]
+name = "kiwikv"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Client for kiwikv: a key-value store with version history, expiring keys, counters and compare-and-swap."
+license = "MIT"
+homepage = "https://kiwikv.my.id/docs"
+repository = "https://github.com/kiwikvhq/kiwikv-rust"
+keywords = ["kiwikv", "key-value", "kv", "database", "versioning"]
+categories = ["api-bindings", "database"]
+
+[features]
+default = ["rustls"]
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
