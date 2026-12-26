@@ -9,7 +9,7 @@ cargo add kiwikv --git https://github.com/kiwikvhq/kiwikv-rust
 cargo add tokio --features macros,rt-multi-thread
 ```
 
-The crate isn't on crates.io yet. This adds the same `kiwikv` crate from GitHub.
+This adds the `kiwikv` crate from GitHub.
 
 ```rust
 use kiwikv::KiwiKV;
