@@ -5,11 +5,9 @@ A small client for [kiwikv](https://kiwikv.my.id), a key-value store with versio
 Async, on `reqwest` and `tokio`. Rust 1.85 or newer.
 
 ```sh
-cargo add kiwikv --git https://github.com/kiwikvhq/kiwikv-rust
+cargo add kiwikv
 cargo add tokio --features macros,rt-multi-thread
 ```
-
-This adds the `kiwikv` crate from GitHub.
 
 ```rust
 use kiwikv::KiwiKV;
